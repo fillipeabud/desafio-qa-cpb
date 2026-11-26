@@ -2,7 +2,8 @@ const { defineConfig } = require('cypress');
 
 module.exports = defineConfig({
   e2e: {
-    baseUrl: process.env.CYPRESS_BASE_URL || 'https://www.automationexercise.com',
+    // Sem "www": tela e API no mesmo domínio, compartilhando a sessão (cookies) do carrinho.
+    baseUrl: process.env.CYPRESS_BASE_URL || 'https://automationexercise.com',
     env: {
       apiUrl: process.env.CYPRESS_API_URL || 'https://automationexercise.com/api',
     },

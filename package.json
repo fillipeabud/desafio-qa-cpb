@@ -8,6 +8,7 @@
     "test": "cypress run",
     "test:smoke": "cypress run --spec \"cypress/e2e/smoke/**/*.cy.js\"",
     "test:regressao": "cypress run --spec \"cypress/e2e/regressao/**/*.cy.js\"",
+    "test:aceite": "cypress run --env PULAR_FALHAS_ESPERADAS=true",
     "test:unit": "node --test"
   },
   "author": "Fillipe Abud",
