@@ -7,8 +7,15 @@ class ProdutosPage extends BasePage {
 
   buscar(termo) {
     cy.get('#search_product').clear();
-    if (termo) cy.get('#search_product').type(termo);
+    if (termo) cy.get('#search_product').type(termo, { parseSpecialCharSequences: false });
     cy.get('#submit_search').click();
+    cy.location('search').should('contain', 'search=');
+    cy.document().then((doc) => {
+      if (!doc.querySelector('.shop-menu')) {
+        cy.location('href').then((url) => cy.visitar(url));
+      }
+    });
+    this.tituloDaLista().should('contain', 'Searched Products');
     return this;
   }
 
