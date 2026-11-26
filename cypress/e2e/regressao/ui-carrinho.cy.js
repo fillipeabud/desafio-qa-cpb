@@ -4,7 +4,7 @@ const { itFalhaEsperada } = require('../../support/falhaEsperada');
 
 describe('Regressão | Carrinho de visitante', () => {
   [1, 2, 10].forEach((quantidade) => {
-    it(`quantidade ${quantidade}: total da linha = preço × quantidade`, () => {
+    it(`quantidade ${quantidade}: total da linha = preço * quantidade`, () => {
       cy.apiSortearProdutos(1).then(([produto]) => {
         ProdutoDetalhePage.visitar(produto.id).definirQuantidade(quantidade).adicionarAoCarrinho();
 

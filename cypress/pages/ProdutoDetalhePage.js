@@ -23,7 +23,7 @@ class ProdutoDetalhePage extends BasePage {
     cy.get('button.cart').click();
     cy.wait('@adicionarAoCarrinho').then(({ response }) => {
       if (response.statusCode === 503 && tentativa < 3) {
-        cy.log(`503 do ambiente ao adicionar ao carrinho – nova tentativa ${tentativa + 1}/3`);
+        cy.log(`503 do ambiente ao adicionar ao carrinho - nova tentativa ${tentativa + 1}/3`);
         this.adicionarAoCarrinho(tentativa + 1);
         return;
       }

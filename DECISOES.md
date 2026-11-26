@@ -6,10 +6,10 @@ Priorizei pelo **prejuízo se o problema chegar à produção** (critério detal
 
 1. **Compra de ponta a ponta e carrinho**: é onde está o dinheiro. O teste E2E cobre o caminho feliz completo (conta pela API, login, compra, endereço e total conferidos, pagamento, carrinho vazio no final). Os testes de carrinho cobrem quantidade, total, remoção e sessão. Foi assim que apareceu o defeito mais grave: **pedido com total negativo** (OBS-01).
 2. **Dado pessoal e contrato da API de conta**: ciclo de vida completo e segurança (senha errada, conta apagada, senha nunca devolvida), além da validação do cadastro. Daqui saíram a exposição de dados (OBS-03) e o cadastro sem validação (OBS-05).
-3. **Catálogo e busca**: comparação tela × API usando a API como oráculo. Aqui o resultado foi positivo: tela e API são consistentes. Os achados são de regra de negócio e contrato (OBS-09, OBS-10).
+3. **Catálogo e busca**: comparação tela x API usando a API como oráculo. Aqui o resultado foi positivo: tela e API são consistentes. Os achados são de regra de negócio e contrato (OBS-09, OBS-10).
 
 Na automação, priorizei os cenários que:
-- **protegem o valor do pedido** (total = preço × quantidade, soma no checkout);
+- **protegem o valor do pedido** (total = preço x quantidade, soma no checkout);
 - **provam um defeito com teste reproduzível** (falhas esperadas), para o fornecedor validar a correção rodando o mesmo teste;
 - **são baratos de manter**: API para preparar dados, tela só onde a experiência do cliente importa.
 

@@ -29,7 +29,7 @@ Cypress.Commands.add('apiRequest', (method, caminho, form, qs, tentativa = 1) =>
     failOnStatusCode: false,
   }).then((resposta) => {
     if (resposta.status === 503 && tentativa < TENTATIVAS_503) {
-      cy.log(`503 do ambiente em ${method} ${caminho} – nova tentativa ${tentativa + 1}/${TENTATIVAS_503}`);
+      cy.log(`503 do ambiente em ${method} ${caminho} - nova tentativa ${tentativa + 1}/${TENTATIVAS_503}`);
       return cy.apiRequest(method, caminho, form, qs, tentativa + 1);
     }
     return resposta;
@@ -41,7 +41,7 @@ Cypress.Commands.add('visitar', (caminho, tentativa = 1) => {
   return cy.document().then((doc) => {
     const indisponivel = !doc.querySelector('.shop-menu') && /unavailable|heavy load/i.test(doc.body.innerText);
     if (indisponivel && tentativa < TENTATIVAS_503) {
-      cy.log(`503 do ambiente em ${caminho} – nova tentativa ${tentativa + 1}/${TENTATIVAS_503}`);
+      cy.log(`503 do ambiente em ${caminho} - nova tentativa ${tentativa + 1}/${TENTATIVAS_503}`);
       return cy.visitar(caminho, tentativa + 1);
     }
     expect(doc.querySelector('.shop-menu'), `página ${caminho} carregada`).to.exist;

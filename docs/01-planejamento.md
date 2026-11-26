@@ -17,9 +17,9 @@ A ordem segue o tamanho do prejuízo se o problema chegar à produção:
 3. **Integridade do pedido e do cadastro**: dado errado que gera retrabalho, devolução ou atendimento.
 4. **Consistência e experiência**: tela e API contando histórias diferentes, mensagens confusas.
 
-Por esse critério, as frentes ficaram nesta ordem: **compra de ponta a ponta → carrinho → API de conta → catálogo e busca**. A compra vem primeiro porque concentra o risco financeiro. O carrinho vem logo depois porque alimenta o valor da compra.
+Por esse critério, as frentes ficaram nesta ordem: **compra de ponta a ponta -> carrinho -> API de conta -> catálogo e busca**. A compra vem primeiro porque concentra o risco financeiro. O carrinho vem logo depois porque alimenta o valor da compra.
 
-### Frente 4 – Compra de ponta a ponta
+### Frente 4 - Compra de ponta a ponta
 
 | # | Risco | Por que nesta posição |
 |---|---|---|
@@ -28,17 +28,17 @@ Por esse critério, as frentes ficaram nesta ordem: **compra de ponta a ponta �
 | 3 | Pedido confirmado sem o carrinho ser esvaziado (compra duplicada) | Cobrança em dobro e atendimento. Testado e correto. |
 | 4 | Pagamento aceito com dados de cartão inválidos | Depende do gateway real; no módulo entregue não há validação visível |
 
-### Frente 1 – Carrinho de visitante
+### Frente 1 - Carrinho de visitante
 
 | # | Risco | Por que nesta posição |
 |---|---|---|
 | 1 | Quantidade zero, negativa ou absurda aceita | Alimenta o checkout com valores errados. **Confirmado (OBS-01, OBS-06).** |
 | 2 | Produto inválido quebrando o carrinho | O cliente perde o carrinho inteiro, e a página de erro expõe dados do servidor. **Confirmado (OBS-02).** |
-| 3 | Total da linha diferente de preço × quantidade | Divergência de valor. Testado e correto. |
+| 3 | Total da linha diferente de preço x quantidade | Divergência de valor. Testado e correto. |
 | 4 | Remoção que some da tela mas continua no servidor | Item fantasma no pedido. Testado e correto. |
 | 5 | Carrinho vazando entre visitantes | Privacidade e pedido errado. Testado e correto. |
 
-### Frente 3 – API de conta
+### Frente 3 - API de conta
 
 | # | Risco | Por que nesta posição |
 |---|---|---|
@@ -48,7 +48,7 @@ Por esse critério, as frentes ficaram nesta ordem: **compra de ponta a ponta �
 | 4 | Conta apagada continuando acessível | Testado e correto. |
 | 5 | Contrato inconsistente (HTTP 200 com erro no corpo) | Quem integra com a API não consegue tratar erros pelo status. **Confirmado (OBS-04).** |
 
-### Frente 2 – Catálogo e busca
+### Frente 2 - Catálogo e busca
 
 | # | Risco | Por que nesta posição |
 |---|---|---|
@@ -62,7 +62,7 @@ Por esse critério, as frentes ficaram nesta ordem: **compra de ponta a ponta �
 | # | Pergunta | Como a resposta muda o teste |
 |---|---|---|
 | 1 | Qual é a quantidade mínima e máxima por item? Existe controle de estoque? | Hoje assumi mínimo 1 e não testei limite superior como defeito. Com um máximo definido, entra um teste de valor limite (máx e máx+1). Com estoque, entram cenários de esgotado. |
-| 2 | O carrinho de visitante deve ser mantido quando ele faz login? | Se sim, entra o cenário "visitante adiciona → entra → carrinho preservado". Hoje está como manual. |
+| 2 | O carrinho de visitante deve ser mantido quando ele faz login? | Se sim, entra o cenário "visitante adiciona -> entra -> carrinho preservado". Hoje está como manual. |
 | 3 | `getUserDetailByEmail` é para uso interno? Quem pode chamá-la? | Se for interna, o teste passa a exigir autenticação (401/403 sem token). Se for pública, o teste passa a exigir que só dados não sensíveis sejam devolvidos. |
 | 4 | A API deve seguir o status HTTP real (400, 404, 405) ou o padrão é sempre 200 com `responseCode` no corpo? | Se o padrão 200 for intencional, OBS-04 vira melhoria e o teste de status sai da lista de falhas esperadas. |
 | 5 | Quais campos do cadastro são obrigatórios e qual o formato de cada um (e-mail, telefone, CEP, data)? | Define a tabela de decisão da validação. Hoje usei o mínimo razoável (OBS-05). |
@@ -74,7 +74,7 @@ Por esse critério, as frentes ficaram nesta ordem: **compra de ponta a ponta �
 
 ## 4. Premissas adotadas
 
-1. **Quantidade válida é inteira e ≥ 1.** Zero, negativo e decimal devem ser recusados.
+1. **Quantidade válida é inteira e >= 1.** Zero, negativo e decimal devem ser recusados.
 2. **O total de um pedido nunca pode ser menor que zero**, nem menor que a soma dos itens válidos.
 3. **Produto inexistente não pode quebrar o carrinho.** O sistema deve recusar a inclusão ou ignorar o item.
 4. **Dado pessoal não é devolvido sem autenticação.** Na falta de regra, vale a LGPD.

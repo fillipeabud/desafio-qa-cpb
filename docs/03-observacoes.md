@@ -22,9 +22,9 @@ Critério de severidade: **Crítica** = perda financeira, exposição de dados o
 
 ---
 
-## OBS-01 – Carrinho e checkout aceitam quantidade zero e negativa
+## OBS-01 - Carrinho e checkout aceitam quantidade zero e negativa
 
-- **Tipo:** Bug · **Severidade:** Crítica · **Frente:** Carrinho e compra
+- **Tipo:** Bug - **Severidade:** Crítica - **Frente:** Carrinho e compra
 - **Passos para reproduzir:**
   1. Abrir um produto (`/product_details/{id}`).
   2. No campo **Quantity**, digitar `-3` e clicar em **Add to cart**.
@@ -33,17 +33,17 @@ Critério de severidade: **Crítica** = perda financeira, exposição de dados o
 - **Resultado esperado:** a inclusão é recusada com mensagem; o carrinho não aceita quantidade menor que 1; o total do pedido nunca é negativo.
 - **Resultado obtido:** a tela mostra "Added!". O carrinho exibe a linha com quantidade `-2` e total `Rs. -2000`; com quantidade `0`, total `Rs. 0`. No checkout, o **Total Amount fica negativo** (ex.: `Rs. -2378` com um item válido de `Rs. 400`), e o fluxo segue para o pagamento.
 - **Impacto para o negócio:** um cliente pode fechar pedidos com valor negativo ou abater o valor de outros itens. Perda financeira direta e risco de fraude.
-- **Sugestão de correção:** validar no servidor (`/add_to_cart`) que a quantidade é inteira e ≥ 1; recalcular e validar o total no checkout; no campo da tela, bloquear valores menores que 1 (hoje o `min="1"` do HTML não é aplicado porque o envio é feito por JavaScript).
+- **Sugestão de correção:** validar no servidor (`/add_to_cart`) que a quantidade é inteira e >= 1; recalcular e validar o total no checkout; no campo da tela, bloquear valores menores que 1 (hoje o `min="1"` do HTML não é aplicado porque o envio é feito por JavaScript).
 - **Evidência:**
   - [Tela aceitando -3](../evidencias/OBS-tela-aceita-quantidade-negativa.jpg)
   - [Carrinho com quantidade 0 e -2](../evidencias/OBS-carrinho-quantidade-zero-e-negativa.jpg)
   - [Checkout com total negativo (execução automatizada)](../evidencias/OBS-checkout-total-negativo.png)
-  - Requisição: `GET /add_to_cart/3?quantity=-2` → `200 Added To Cart`
+  - Requisição: `GET /add_to_cart/3?quantity=-2` -> `200 Added To Cart`
 - **Testes:** `regressao/ui-carrinho` (quantidade 0 e -3) e `regressao/e2e-compra` (checkout com quantidade negativa).
 
-## OBS-02 – Produto inexistente quebra o carrinho e expõe página de debug
+## OBS-02 - Produto inexistente quebra o carrinho e expõe página de debug
 
-- **Tipo:** Bug (funcional e segurança) · **Severidade:** Crítica · **Frente:** Carrinho
+- **Tipo:** Bug (funcional e segurança) - **Severidade:** Crítica - **Frente:** Carrinho
 - **Passos para reproduzir:**
   1. Chamar `GET /add_to_cart/999999` (id que não existe no catálogo).
   2. Abrir `/view_cart`.
@@ -54,9 +54,9 @@ Critério de severidade: **Crítica** = perda financeira, exposição de dados o
 - **Evidência:** [Página de erro 500 com debug](../evidencias/OBS-carrinho-produto-inexistente-erro500-debug.jpg)
 - **Teste:** `regressao/ui-carrinho` (produto inexistente).
 
-## OBS-03 – API devolve dados pessoais só com o e-mail
+## OBS-03 - API devolve dados pessoais só com o e-mail
 
-- **Tipo:** Bug / Risco (LGPD) · **Severidade:** Crítica · **Frente:** API de conta
+- **Tipo:** Bug / Risco (LGPD) - **Severidade:** Crítica - **Frente:** API de conta
 - **Passos para reproduzir:**
   1. Criar uma conta.
   2. Sem autenticação, chamar `GET /api/getUserDetailByEmail?email={email}`.
@@ -74,9 +74,9 @@ Critério de severidade: **Crítica** = perda financeira, exposição de dados o
 - **Evidência:** requisição e resposta acima, registradas na exploração e reproduzidas a cada execução do teste.
 - **Teste:** `regressao/api-conta` (dados pessoais sem autenticação).
 
-## OBS-04 – API responde HTTP 200 para erros, com formato inconsistente
+## OBS-04 - API responde HTTP 200 para erros, com formato inconsistente
 
-- **Tipo:** Bug (contrato) · **Severidade:** Alta · **Frente:** API
+- **Tipo:** Bug (contrato) - **Severidade:** Alta - **Frente:** API
 - **Passos para reproduzir:** chamar `POST /api/productsList`, `PUT /api/brandsList`, `POST /api/searchProduct` sem parâmetro ou `POST /api/verifyLogin` com usuário inexistente.
 - **Resultado esperado:** o status HTTP corresponde ao erro (405, 400, 404) e o corpo é JSON com `Content-Type: application/json`, sempre no mesmo formato.
 - **Resultado obtido:**
@@ -92,11 +92,11 @@ Critério de severidade: **Crítica** = perda financeira, exposição de dados o
 - **Impacto para o negócio:** clientes da API, monitoramento e gateways tratam toda resposta como sucesso. Erros passam despercebidos, e cada integração precisa de tratamento especial.
 - **Sugestão de correção:** devolver o status HTTP real, `Content-Type: application/json` e um único formato de erro em todos os endpoints.
 - **Evidência:** tabela de requisições acima e execução do teste.
-- **Testes:** `regressao/api-contrato` (status × corpo e Content-Type).
+- **Testes:** `regressao/api-contrato` (status x corpo e Content-Type).
 
-## OBS-05 – Cadastro aceita dados inválidos
+## OBS-05 - Cadastro aceita dados inválidos
 
-- **Tipo:** Regra que falta · **Severidade:** Alta · **Frente:** API de conta
+- **Tipo:** Regra que falta - **Severidade:** Alta - **Frente:** API de conta
 - **Passos para reproduzir:** chamar `POST /api/createAccount` com um dado inválido por vez (tabela abaixo) e consultar a conta criada.
 - **Resultado esperado:** a API recusa com 400 e mensagem indicando o campo.
 - **Resultado obtido:** todas as contas foram criadas (`responseCode 201`) e persistidas como enviadas:
@@ -118,19 +118,19 @@ Critério de severidade: **Crítica** = perda financeira, exposição de dados o
 - **Evidência:** tabela acima (execução registrada na exploração, todas as contas apagadas em seguida) e execução do teste.
 - **Teste:** `regressao/api-conta` (validação de cadastro, 7 casos data-driven).
 
-## OBS-06 – Quantidade decimal gera erro 500; quantidade sem limite
+## OBS-06 - Quantidade decimal gera erro 500; quantidade sem limite
 
-- **Tipo:** Bug · **Severidade:** Média · **Frente:** Carrinho
+- **Tipo:** Bug - **Severidade:** Média - **Frente:** Carrinho
 - **Passos para reproduzir:** `GET /add_to_cart/4?quantity=2.5` e `GET /add_to_cart/6?quantity=99999999`.
 - **Resultado esperado:** quantidade decimal recusada com mensagem; quantidade acima do limite (ou do estoque) recusada.
-- **Resultado obtido:** decimal → **HTTP 500** (página de erro). 99.999.999 unidades → aceito, com total da linha de `Rs. 39.999.999.600`.
+- **Resultado obtido:** decimal -> **HTTP 500** (página de erro). 99.999.999 unidades -> aceito, com total da linha de `Rs. 39.999.999.600`.
 - **Impacto para o negócio:** erro não tratado para o cliente; pedidos impossíveis de atender.
 - **Sugestão de correção:** validar a quantidade como inteiro e aplicar limite por item e estoque.
 - **Evidência:** requisições acima (exploração).
 
-## OBS-07 – Mensagens enganosas quando a senha está errada
+## OBS-07 - Mensagens enganosas quando a senha está errada
 
-- **Tipo:** Melhoria · **Severidade:** Baixa · **Frente:** API de conta
+- **Tipo:** Melhoria - **Severidade:** Baixa - **Frente:** API de conta
 - **Passos para reproduzir:** chamar `PUT /api/updateAccount` ou `DELETE /api/deleteAccount` com e-mail existente e senha errada.
 - **Resultado esperado:** mensagem de credencial inválida (ex.: 401 "Invalid credentials").
 - **Resultado obtido:** `{"responseCode": 404, "message": "Account not found!"}` para uma conta que existe.
@@ -138,9 +138,9 @@ Critério de severidade: **Crítica** = perda financeira, exposição de dados o
 - **Sugestão de correção:** mensagem única de credencial inválida, sem revelar se o e-mail existe.
 - **Evidência:** requisição e resposta acima (exploração).
 
-## OBS-08 – Indisponibilidade intermitente (HTTP 503)
+## OBS-08 - Indisponibilidade intermitente (HTTP 503)
 
-- **Tipo:** Risco · **Severidade:** Média · **Frente:** Ambiente
+- **Tipo:** Risco - **Severidade:** Média - **Frente:** Ambiente
 - **Descrição:** durante as execuções, páginas e APIs responderam `503 Service Unavailable` de forma aleatória (ex.: `/product_details/30`, `/product_details/31`, `POST /api/createAccount`). A mesma requisição funciona segundos depois.
 - **Resultado esperado:** disponibilidade estável no ambiente de aceite.
 - **Impacto para o negócio:** em produção, cliente sem acesso à loja; no aceite, testes instáveis que escondem defeitos reais.
@@ -148,27 +148,27 @@ Critério de severidade: **Crítica** = perda financeira, exposição de dados o
 - **Tratamento na automação:** nova tentativa apenas quando o status é 503, com registro no log. Qualquer outro status falha normalmente (ver `DECISOES.md`).
 - **Evidência:** logs da primeira execução completa (`cy.visit() failed ... 503: Service Unavailable` em 5 testes).
 
-## OBS-09 – Contrato do catálogo pouco útil para integração
+## OBS-09 - Contrato do catálogo pouco útil para integração
 
-- **Tipo:** Melhoria · **Severidade:** Baixa · **Frente:** Catálogo
+- **Tipo:** Melhoria - **Severidade:** Baixa - **Frente:** Catálogo
 - **Observado:** `brandsList` devolve 34 itens (um por produto) para 8 marcas distintas; `price` vem como texto (`"Rs. 500"`), e não como número e moeda separados.
 - **Impacto para o negócio:** cada integração precisa remover duplicadas e converter preço, o que abre espaço para erro de arredondamento e de moeda.
 - **Sugestão:** `brandsList` com marcas únicas (e opcionalmente a contagem); `price` como número e `currency` como campo separado.
 - **Evidência:** `GET /api/brandsList` e `GET /api/productsList`.
 
-## OBS-10 – Busca não ignora espaços e não encontra por marca
+## OBS-10 - Busca não ignora espaços e não encontra por marca
 
-- **Tipo:** Regra que falta · **Severidade:** Baixa · **Frente:** Busca
+- **Tipo:** Regra que falta - **Severidade:** Baixa - **Frente:** Busca
 - **Passos:** buscar `top` e `  top  ` (com espaços); buscar `Polo`.
 - **Resultado esperado:** espaços nas pontas ignorados; busca por marca retornando os produtos da marca.
-- **Resultado obtido:** `top` → 14 produtos; `  top  ` → **0** na execução automatizada (7 na exploração, com um espaço de cada lado). `Polo` → 1 produto, embora a marca tenha 6. Tela e API se comportam igual.
+- **Resultado obtido:** `top` -> 14 produtos; `  top  ` -> **0** na execução automatizada (7 na exploração, com um espaço de cada lado). `Polo` -> 1 produto, embora a marca tenha 6. Tela e API se comportam igual.
 - **Impacto para o negócio:** cliente não encontra o produto e desiste da compra.
 - **Sugestão:** aplicar `trim` no termo e incluir marca e categoria na busca.
 - **Teste:** `regressao/api-contrato` (busca com espaços).
 
-## OBS-11 – Carrinho de visitante sem total geral
+## OBS-11 - Carrinho de visitante sem total geral
 
-- **Tipo:** Melhoria · **Severidade:** Baixa · **Frente:** Carrinho
+- **Tipo:** Melhoria - **Severidade:** Baixa - **Frente:** Carrinho
 - **Observado:** o carrinho mostra só o total por linha. O total do pedido aparece apenas no checkout, que exige login.
 - **Impacto para o negócio:** o visitante não sabe quanto vai pagar antes de criar conta, o que tende a aumentar o abandono.
 - **Sugestão:** exibir subtotal no carrinho.

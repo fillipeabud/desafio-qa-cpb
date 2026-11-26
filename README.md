@@ -1,8 +1,8 @@
-# Desafio prático QA – Loja virtual
+# Desafio prático QA - Loja virtual
 
 Avaliação de um módulo de loja virtual antes do aceite da entrega do fornecedor, em quatro frentes: **carrinho de visitante, catálogo e busca, API de conta e compra de ponta a ponta**.
 
-Sistema avaliado: [automationexercise.com](https://automationexercise.com/) · [lista de APIs](https://automationexercise.com/api_list)
+Sistema avaliado: [automationexercise.com](https://automationexercise.com/) - [lista de APIs](https://automationexercise.com/api_list)
 
 ## Diagnóstico em uma linha
 
@@ -45,7 +45,7 @@ npx cypress install
 | `npm run test:regressao` | Suíte completa, **incluindo** as falhas esperadas | 6 min |
 | `npm run test:aceite` | Tudo, **pulando** as falhas esperadas (critério de aceite) | 5 min |
 | `npm test` | Tudo | 6 min |
-| `npm run cy:open` | Cypress no modo interativo | – |
+| `npm run cy:open` | Cypress no modo interativo | - |
 | `npm run test:unit` | Testes unitários dos geradores de dados (não acessa o site) | 1 s |
 
 Não há credenciais no repositório: toda conta usada é criada pela própria execução e apagada ao final.
@@ -80,7 +80,7 @@ Com `npm run test:aceite`, as falhas esperadas são puladas e a suíte fica verd
 | Independência, sem espera fixa, sessão própria | `testIsolation`; sincronização por `cy.intercept` e asserções com retentativa; nenhum `cy.wait(ms)` |
 | Data-driven | Quantidades do carrinho, termos de busca, países, entradas inválidas do cadastro e métodos HTTP indevidos |
 | Limpeza mesmo com falha | Conta registrada antes de ser criada e apagada no `afterEach` global (`support/limpeza.js`) |
-| Smoke × regressão | Pastas `cypress/e2e/smoke` e `cypress/e2e/regressao`, com scripts separados |
+| Smoke x regressão | Pastas `cypress/e2e/smoke` e `cypress/e2e/regressao`, com scripts separados |
 | Teste que falha por defeito | Prefixo `[FALHA ESPERADA - OBS-xx]` (`support/falhaEsperada.js`) |
 | Sem credenciais | Nenhuma senha ou token no repositório |
 

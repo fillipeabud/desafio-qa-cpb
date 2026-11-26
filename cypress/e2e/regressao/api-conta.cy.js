@@ -3,8 +3,8 @@ const { itFalhaEsperada } = require('../../support/falhaEsperada');
 
 const corpoDe = (resposta) => Cypress.corpoDe(resposta);
 
-describe('Regressão | API – conta', () => {
-  it('ciclo de vida completo: criar → consultar → entrar → atualizar → consultar → apagar', () => {
+describe('Regressão | API - conta', () => {
+  it('ciclo de vida completo: criar, consultar, entrar, atualizar, consultar e apagar', () => {
     const usuario = gerarUsuario();
     const novaCidade = `Cidade QA ${Date.now()}`;
 

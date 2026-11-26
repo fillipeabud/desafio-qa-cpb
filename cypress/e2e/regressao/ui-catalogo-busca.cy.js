@@ -8,7 +8,7 @@ const daApi = (produtos) => produtos.map((p) => ({
   preco: Cypress.normalizarTexto(p.price),
 }));
 
-describe('Regressão | Catálogo e busca – tela × API', () => {
+describe('Regressão | Catálogo e busca - tela x API', () => {
   it('a lista de produtos da tela é igual à da API (ids, nomes e preços)', () => {
     cy.apiProdutos().then((produtosApi) => {
       ProdutosPage.visitar();

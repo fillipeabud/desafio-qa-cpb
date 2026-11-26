@@ -4,7 +4,7 @@ const MSG_METODO = 'This request method is not supported.';
 
 const corpoDe = (resposta) => Cypress.corpoDe(resposta);
 
-describe('Regressão | API – contrato', () => {
+describe('Regressão | API - contrato', () => {
   context('estrutura das respostas', () => {
     it('productsList: cada produto tem id, nome, preço, marca e categoria completa', () => {
       cy.apiRequest('GET', 'productsList').then((resposta) => {
