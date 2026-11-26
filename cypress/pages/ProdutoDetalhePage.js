@@ -1,4 +1,5 @@
 const BasePage = require('./BasePage');
+const { TENTATIVAS_503 } = require('../support/utils');
 
 class ProdutoDetalhePage extends BasePage {
   visitar(idProduto) {
@@ -22,8 +23,8 @@ class ProdutoDetalhePage extends BasePage {
     cy.intercept('GET', '/add_to_cart/**').as('adicionarAoCarrinho');
     cy.get('button.cart').click();
     cy.wait('@adicionarAoCarrinho').then(({ response }) => {
-      if (response.statusCode === 503 && tentativa < 3) {
-        cy.log(`503 do ambiente ao adicionar ao carrinho - nova tentativa ${tentativa + 1}/3`);
+      if (response.statusCode === 503 && tentativa < TENTATIVAS_503) {
+        cy.log(`503 do ambiente ao adicionar ao carrinho - nova tentativa ${tentativa + 1}/${TENTATIVAS_503}`);
         this.adicionarAoCarrinho(tentativa + 1);
         return;
       }

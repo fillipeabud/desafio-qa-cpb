@@ -1,7 +1,7 @@
 import './commands';
 import { contasRegistradas, esvaziarRegistro } from './limpeza';
 
-// Erros de scripts de terceiros (anúncios) não devem derrubar os testes.
+// Ignora erros de JavaScript da página: não há como separar os de anúncios dos do próprio site (ver DECISOES.md).
 Cypress.on('uncaught:exception', () => false);
 
 // Roda mesmo quando o teste falha, garantindo a limpeza das contas criadas.

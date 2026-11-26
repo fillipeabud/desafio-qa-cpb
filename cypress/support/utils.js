@@ -1,3 +1,8 @@
+// Só repete em 503 (instabilidade do ambiente). Outros status chegam ao teste para não mascarar defeito.
+const TENTATIVAS_503 = 3;
+
+const paginaIndisponivel = (doc) => !doc.querySelector('.shop-menu') && /unavailable|heavy load/i.test(doc.body.innerText);
+
 const precoParaNumero = (texto) => Number(String(texto).replace(/[^\d-]/g, ''));
 
 const normalizarTexto = (texto) => String(texto).replace(/\s+/g, ' ').trim();
@@ -12,4 +17,4 @@ const corpoDe = (resposta) => {
   }
 };
 
-module.exports = { precoParaNumero, normalizarTexto, corpoDe };
+module.exports = { TENTATIVAS_503, paginaIndisponivel, precoParaNumero, normalizarTexto, corpoDe };

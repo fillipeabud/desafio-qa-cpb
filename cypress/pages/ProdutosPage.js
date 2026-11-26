@@ -1,5 +1,5 @@
 const BasePage = require('./BasePage');
-const { normalizarTexto } = require('../support/utils');
+const { normalizarTexto, paginaIndisponivel } = require('../support/utils');
 
 class ProdutosPage extends BasePage {
   visitar() {
@@ -12,7 +12,7 @@ class ProdutosPage extends BasePage {
     cy.get('#submit_search').click();
     cy.location('search').should('contain', 'search=');
     cy.document().then((doc) => {
-      if (!doc.querySelector('.shop-menu')) {
+      if (paginaIndisponivel(doc)) {
         cy.location('href').then((url) => cy.visitar(url));
       }
     });

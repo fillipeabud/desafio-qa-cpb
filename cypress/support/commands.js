@@ -1,10 +1,7 @@
 const { registrarConta } = require('./limpeza');
-const { corpoDe } = require('./utils');
+const { corpoDe, paginaIndisponivel, TENTATIVAS_503 } = require('./utils');
 
 const api = (caminho) => `${Cypress.env('apiUrl')}/${caminho}`;
-
-// Só repete em 503 (instabilidade do ambiente). Outros status chegam ao teste para não mascarar defeito.
-const TENTATIVAS_503 = 3;
 
 Cypress.Commands.add('corpoJson', (resposta) => cy.wrap(corpoDe(resposta), { log: false }));
 
@@ -28,8 +25,7 @@ Cypress.Commands.add('apiRequest', (method, caminho, form, qs, tentativa = 1) =>
 Cypress.Commands.add('visitar', (caminho, tentativa = 1) => {
   cy.visit(caminho, { failOnStatusCode: false });
   return cy.document().then((doc) => {
-    const indisponivel = !doc.querySelector('.shop-menu') && /unavailable|heavy load/i.test(doc.body.innerText);
-    if (indisponivel && tentativa < TENTATIVAS_503) {
+    if (paginaIndisponivel(doc) && tentativa < TENTATIVAS_503) {
       cy.log(`503 do ambiente em ${caminho} - nova tentativa ${tentativa + 1}/${TENTATIVAS_503}`);
       return cy.visitar(caminho, tentativa + 1);
     }
