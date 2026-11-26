@@ -69,7 +69,9 @@ cypress/
 
 ## 4. Como esses testes entram em uma pipeline
 
-Há um exemplo funcional em `.github/workflows/testes.yml`.
+Há um exemplo em `.github/workflows/testes.yml` (smoke e, se passar, a suíte de aceite).
+
+**Por que, neste repositório, ela roda só manualmente:** na primeira execução automática no GitHub Actions, o smoke passou, mas o job de regressão, executado em outra máquina do GitHub, recebeu uma página HTML no lugar do JSON em todas as chamadas da API. O site de terceiros limita ou bloqueia parte dos servidores de CI, e o mesmo teste passa ou falha dependendo da máquina. Deixar a pipeline disparando a cada push produziria falhas que não dizem nada sobre o sistema testado. Por isso ela fica disponível pelo botão "Run workflow", e o desenho abaixo é o que eu aplicaria contra um ambiente de aceite controlado, com acesso liberado para os runners de CI.
 
 | Momento | O que roda | Bloqueia? |
 |---|---|---|
