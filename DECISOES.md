@@ -84,7 +84,7 @@ Há um exemplo em `.github/workflows/testes.yml` (smoke e, se passar, a suíte d
 
 **Como trato teste instável:**
 1. **Prevenção**: sem espera fixa (sincronização por `cy.intercept`/`cy.wait('@alias')` e asserções com retentativa), dados únicos por teste, sessão isolada e anúncios bloqueados.
-2. **Causa externa conhecida**: o 503 do ambiente é tratado em um só lugar (comandos de API e navegação) e fica visível no log.
+2. **Causa externa conhecida**: o 503 do ambiente é tratado na camada de suporte e nas ações dos Page Objects que dependem do servidor, sempre com registro no log.
 3. **Detecção**: `retries: 1` só em CI. Um teste que passa apenas na segunda tentativa é instável, e o relatório do Cypress registra isso.
 4. **Quarentena com prazo**: teste instável recorrente sai do conjunto que bloqueia, ganha um dono e um prazo, e volta só depois de corrigido. Instabilidade não é ignorada nem resolvida aumentando timeout ou repetição.
 5. **Métrica**: taxa de instabilidade por spec acompanhada na execução noturna. Acima de um limite combinado, a spec entra em revisão.

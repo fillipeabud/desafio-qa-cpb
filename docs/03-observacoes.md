@@ -146,7 +146,7 @@ Critério de severidade: **Crítica** = perda financeira, exposição de dados o
 - **Impacto para o negócio:** em produção, cliente sem acesso à loja; no aceite, testes instáveis que escondem defeitos reais.
 - **Sugestão:** confirmar com o fornecedor se é limitação do ambiente compartilhado; definir uma meta de disponibilidade para o aceite.
 - **Tratamento na automação:** nova tentativa apenas quando o status é 503, com registro no log. Qualquer outro status falha normalmente (ver `DECISOES.md`).
-- **Evidência:** logs da primeira execução completa (`cy.visit() failed ... 503: Service Unavailable` em 5 testes).
+- **Evidência:** reproduzível. Quando ocorre, o log do Cypress registra "503 do ambiente em ... - nova tentativa". Observado em 5 testes na primeira execução completa (`cy.visit() failed ... 503: Service Unavailable`).
 
 ## OBS-09 - Contrato do catálogo pouco útil para integração
 
