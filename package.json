@@ -1,0 +1,19 @@
+{
+  "name": "desafio-qa-cpb",
+  "version": "1.0.0",
+  "description": "Desafio prático QA – avaliação do módulo de loja virtual (carrinho, catálogo e API)",
+  "private": true,
+  "scripts": {
+    "cy:open": "cypress open",
+    "test": "cypress run",
+    "test:smoke": "cypress run --spec \"cypress/e2e/smoke/**/*.cy.js\"",
+    "test:regressao": "cypress run --spec \"cypress/e2e/regressao/**/*.cy.js\"",
+    "test:unit": "node --test"
+  },
+  "author": "Fillipe Abud",
+  "license": "MIT",
+  "devDependencies": {
+    "@faker-js/faker": "^9.0.0",
+    "cypress": "^14.0.0"
+  }
+}

@@ -1,0 +1,9 @@
+node_modules/
+cypress/videos/
+cypress/screenshots/
+cypress/downloads/
+cypress.env.json
+.env
+*.log
+.DS_Store
+Thumbs.db
