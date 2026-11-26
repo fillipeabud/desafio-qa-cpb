@@ -4,7 +4,7 @@ Avaliação de um módulo de loja virtual antes do aceite da entrega do forneced
 
 Sistema avaliado: [automationexercise.com](https://automationexercise.com/) - [lista de APIs](https://automationexercise.com/api_list)
 
-## Diagnóstico em uma linha
+## Resumo do diagnóstico
 
 **A entrega não deve ser aceita como está.** Três defeitos críticos: pedido com **total negativo** no checkout (OBS-01), carrinho que **quebra e expõe a página de debug do servidor** (OBS-02) e API que **devolve dados pessoais de qualquer cliente só com o e-mail** (OBS-03). Catálogo e busca estão consistentes entre tela e API. Detalhes em [`docs/03-observacoes.md`](docs/03-observacoes.md).
 
@@ -84,6 +84,10 @@ Com `npm run test:aceite`, as falhas esperadas são puladas e a suíte fica verd
 | Teste que falha por defeito | Prefixo `[FALHA ESPERADA - OBS-xx]` (`support/falhaEsperada.js`) |
 | Sem credenciais | Nenhuma senha ou token no repositório |
 
+## Uso de IA
+
+Usei IA (Claude) como apoio ao longo do desafio: na exploração do site e da API, na escrita da automação e na redação dos documentos. Eu conduzi o trabalho: defini o que fazer em cada etapa, executei os testes na minha máquina, revisei cada entrega, pedi correções e aprovei as decisões de priorização e de aceite. O detalhamento (etapas, o que a IA errou e como corrigi) está na resposta ao item 7, enviada no e-mail de entrega.
+
 ## Estrutura
 
 ```
@@ -91,7 +95,7 @@ cypress/
   e2e/smoke/       testes rápidos
   e2e/regressao/   suíte completa (ui-*, api-*, e2e-*)
   pages/           Page Objects
-  support/         comandos, geradores, limpeza e falha esperada
+  support/         comandos, utilitários, geradores, limpeza e falha esperada
 docs/              planejamento, cenários e observações
 evidencias/        prints das observações
 tests/             testes unitários dos geradores
