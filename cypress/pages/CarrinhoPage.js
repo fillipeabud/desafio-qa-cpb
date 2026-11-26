@@ -1,4 +1,5 @@
 const BasePage = require('./BasePage');
+const { precoParaNumero, normalizarTexto } = require('../support/utils');
 
 class CarrinhoPage extends BasePage {
   visitar() {
@@ -13,10 +14,10 @@ class CarrinhoPage extends BasePage {
     return cy.get('#cart_info_table tbody').then(($corpo) => {
       return $corpo.find('tr[id^="product-"]').toArray().map((tr) => ({
         id: Number(tr.id.replace('product-', '')),
-        nome: Cypress.normalizarTexto(tr.querySelector('.cart_description h4').textContent),
-        preco: Cypress.precoParaNumero(tr.querySelector('.cart_price p').textContent),
+        nome: normalizarTexto(tr.querySelector('.cart_description h4').textContent),
+        preco: precoParaNumero(tr.querySelector('.cart_price p').textContent),
         quantidade: Number(tr.querySelector('.cart_quantity button').textContent.trim()),
-        total: Cypress.precoParaNumero(tr.querySelector('.cart_total_price').textContent),
+        total: precoParaNumero(tr.querySelector('.cart_total_price').textContent),
       }));
     });
   }

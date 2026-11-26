@@ -1,11 +1,12 @@
 const ProdutosPage = require('../../pages/ProdutosPage');
+const { normalizarTexto } = require('../../support/utils');
 
 const ordenarPorId = (lista) => Cypress._.sortBy(lista, 'id');
 
 const daApi = (produtos) => produtos.map((p) => ({
   id: p.id,
-  nome: Cypress.normalizarTexto(p.name),
-  preco: Cypress.normalizarTexto(p.price),
+  nome: normalizarTexto(p.name),
+  preco: normalizarTexto(p.price),
 }));
 
 describe('Regressão | Catálogo e busca - tela x API', () => {
@@ -29,10 +30,10 @@ describe('Regressão | Catálogo e busca - tela x API', () => {
   it('o detalhe do produto mostra o nome e o preço da API', () => {
     cy.apiSortearProdutos(1).then(([produto]) => {
       cy.visitar(`/product_details/${produto.id}`);
-      cy.get('.product-information h2').invoke('text').then(Cypress.normalizarTexto)
-        .should('eq', Cypress.normalizarTexto(produto.name));
-      cy.get('.product-information span span').invoke('text').then(Cypress.normalizarTexto)
-        .should('eq', Cypress.normalizarTexto(produto.price));
+      cy.get('.product-information h2').invoke('text').then(normalizarTexto)
+        .should('eq', normalizarTexto(produto.name));
+      cy.get('.product-information span span').invoke('text').then(normalizarTexto)
+        .should('eq', normalizarTexto(produto.price));
       cy.get('.product-information').should('contain', produto.brand);
     });
   });

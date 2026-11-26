@@ -1,5 +1,6 @@
 const ProdutoDetalhePage = require('../../pages/ProdutoDetalhePage');
 const CarrinhoPage = require('../../pages/CarrinhoPage');
+const { precoParaNumero, normalizarTexto } = require('../../support/utils');
 
 describe('Smoke | Carrinho de visitante', () => {
   it('adiciona um produto e o carrinho mostra os dados da API', () => {
@@ -12,8 +13,8 @@ describe('Smoke | Carrinho de visitante', () => {
         expect(itens).to.have.length(1);
         expect(itens[0]).to.deep.include({
           id: produto.id,
-          nome: Cypress.normalizarTexto(produto.name),
-          preco: Cypress.precoParaNumero(produto.price),
+          nome: normalizarTexto(produto.name),
+          preco: precoParaNumero(produto.price),
           quantidade: 1,
         });
       });

@@ -1,23 +1,12 @@
 const { registrarConta } = require('./limpeza');
+const { corpoDe } = require('./utils');
 
 const api = (caminho) => `${Cypress.env('apiUrl')}/${caminho}`;
 
+// Só repete em 503 (instabilidade do ambiente). Outros status chegam ao teste para não mascarar defeito.
 const TENTATIVAS_503 = 3;
 
-Cypress.precoParaNumero = (texto) => Number(String(texto).replace(/[^\d-]/g, ''));
-
-Cypress.normalizarTexto = (texto) => String(texto).replace(/\s+/g, ' ').trim();
-
-Cypress.corpoDe = (resposta) => {
-  if (typeof resposta.body !== 'string') return resposta.body;
-  try {
-    return JSON.parse(resposta.body);
-  } catch (e) {
-    throw new Error(`Resposta não é JSON (HTTP ${resposta.status}): ${resposta.body.slice(0, 80)}`);
-  }
-};
-
-Cypress.Commands.add('corpoJson', (resposta) => cy.wrap(Cypress.corpoDe(resposta), { log: false }));
+Cypress.Commands.add('corpoJson', (resposta) => cy.wrap(corpoDe(resposta), { log: false }));
 
 Cypress.Commands.add('apiRequest', (method, caminho, form, qs, tentativa = 1) => {
   return cy.request({
@@ -52,7 +41,7 @@ Cypress.Commands.add('visitar', (caminho, tentativa = 1) => {
 Cypress.Commands.add('apiProdutos', () => {
   return cy.apiRequest('GET', 'productsList').then((resposta) => {
     expect(resposta.status, 'productsList disponível').to.eq(200);
-    return Cypress.corpoDe(resposta).products;
+    return corpoDe(resposta).products;
   });
 });
 
@@ -60,6 +49,7 @@ Cypress.Commands.add('apiSortearProdutos', (quantidade = 1) => {
   return cy.apiProdutos().then((produtos) => Cypress._.sampleSize(produtos, quantidade));
 });
 
+// Registra antes de criar: se a criação falhar no meio, a limpeza ainda tenta apagar.
 Cypress.Commands.add('apiCriarConta', (usuario) => {
   registrarConta(usuario.email, usuario.password);
   return cy.apiRequest('POST', 'createAccount', usuario);

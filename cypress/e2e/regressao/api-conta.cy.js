@@ -1,7 +1,6 @@
 const { gerarUsuario, PAISES } = require('../../support/geradores');
 const { itFalhaEsperada } = require('../../support/falhaEsperada');
-
-const corpoDe = (resposta) => Cypress.corpoDe(resposta);
+const { corpoDe } = require('../../support/utils');
 
 describe('Regressão | API - conta', () => {
   it('ciclo de vida completo: criar, consultar, entrar, atualizar, consultar e apagar', () => {

@@ -1,4 +1,5 @@
 const BasePage = require('./BasePage');
+const { precoParaNumero } = require('../support/utils');
 
 class CheckoutPage extends BasePage {
   enderecoDeEntrega() {
@@ -13,7 +14,7 @@ class CheckoutPage extends BasePage {
     return cy.contains('#cart_info tr', 'Total Amount')
       .find('.cart_total_price')
       .invoke('text')
-      .then((texto) => Cypress.precoParaNumero(texto));
+      .then((texto) => precoParaNumero(texto));
   }
 
   comentar(texto) {

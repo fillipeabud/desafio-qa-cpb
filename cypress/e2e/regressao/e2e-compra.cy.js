@@ -6,6 +6,7 @@ const CarrinhoPage = require('../../pages/CarrinhoPage');
 const CheckoutPage = require('../../pages/CheckoutPage');
 const PagamentoPage = require('../../pages/PagamentoPage');
 const { itFalhaEsperada } = require('../../support/falhaEsperada');
+const { precoParaNumero, corpoDe } = require('../../support/utils');
 
 const cartaoFicticio = (usuario) => ({
   nome: `${usuario.firstname} ${usuario.lastname}`,
@@ -18,7 +19,7 @@ const cartaoFicticio = (usuario) => ({
 function prepararClienteLogado() {
   const usuario = gerarUsuario();
   cy.apiCriarConta(usuario).then((r) => {
-    const corpo = Cypress.corpoDe(r);
+    const corpo = corpoDe(r);
     expect(corpo.responseCode, 'conta criada pela API').to.eq(201);
   });
   LoginPage.visitar().entrar(usuario.email, usuario.password);
@@ -37,7 +38,7 @@ describe('Regressão | Compra de ponta a ponta', () => {
         });
 
         const totalEsperado = produtos.reduce(
-          (soma, p, i) => soma + Cypress.precoParaNumero(p.price) * quantidades[i],
+          (soma, p, i) => soma + precoParaNumero(p.price) * quantidades[i],
           0,
         );
 
@@ -73,7 +74,7 @@ describe('Regressão | Compra de ponta a ponta', () => {
         ProdutoDetalhePage.visitar(produtoNegativo.id).definirQuantidade(-2).adicionarAoCarrinho();
 
         CarrinhoPage.visitar().prosseguirParaCheckout();
-        CheckoutPage.totalDoPedido().should('be.gte', Cypress.precoParaNumero(produtoValido.price));
+        CheckoutPage.totalDoPedido().should('be.gte', precoParaNumero(produtoValido.price));
       });
     });
   });

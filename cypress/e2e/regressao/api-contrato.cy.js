@@ -1,8 +1,7 @@
 const { itFalhaEsperada } = require('../../support/falhaEsperada');
+const { corpoDe } = require('../../support/utils');
 
 const MSG_METODO = 'This request method is not supported.';
-
-const corpoDe = (resposta) => Cypress.corpoDe(resposta);
 
 describe('Regressão | API - contrato', () => {
   context('estrutura das respostas', () => {

@@ -1,6 +1,7 @@
 const ProdutoDetalhePage = require('../../pages/ProdutoDetalhePage');
 const CarrinhoPage = require('../../pages/CarrinhoPage');
 const { itFalhaEsperada } = require('../../support/falhaEsperada');
+const { precoParaNumero } = require('../../support/utils');
 
 describe('Regressão | Carrinho de visitante', () => {
   [1, 2, 10].forEach((quantidade) => {
@@ -10,7 +11,7 @@ describe('Regressão | Carrinho de visitante', () => {
 
         CarrinhoPage.visitar();
         CarrinhoPage.itens().then(([item]) => {
-          const preco = Cypress.precoParaNumero(produto.price);
+          const preco = precoParaNumero(produto.price);
           expect(item.quantidade).to.eq(quantidade);
           expect(item.preco).to.eq(preco);
           expect(item.total).to.eq(preco * quantidade);
@@ -28,7 +29,7 @@ describe('Regressão | Carrinho de visitante', () => {
       CarrinhoPage.itens().then((itens) => {
         expect(itens).to.have.length(1);
         expect(itens[0].quantidade).to.eq(5);
-        expect(itens[0].total).to.eq(Cypress.precoParaNumero(produto.price) * 5);
+        expect(itens[0].total).to.eq(precoParaNumero(produto.price) * 5);
       });
     });
   });
