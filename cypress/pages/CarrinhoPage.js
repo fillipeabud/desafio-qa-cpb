@@ -9,7 +9,6 @@ class CarrinhoPage extends BasePage {
     return cy.get(`#product-${idProduto}`);
   }
 
-  /** Itens do carrinho: [{ id, nome, preco, quantidade, total }] (valores numéricos) */
   itens() {
     return cy.get('#cart_info_table tbody').then(($corpo) => {
       return $corpo.find('tr[id^="product-"]').toArray().map((tr) => ({

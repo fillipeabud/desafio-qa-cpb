@@ -9,7 +9,6 @@ class CheckoutPage extends BasePage {
     return cy.get('#address_invoice');
   }
 
-  /** Valor da linha "Total Amount" da revisão do pedido. */
   totalDoPedido() {
     return cy.contains('#cart_info tr', 'Total Amount')
       .find('.cart_total_price')

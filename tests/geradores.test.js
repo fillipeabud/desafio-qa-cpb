@@ -1,4 +1,3 @@
-// Testes unitários dos geradores (não dependem do site). Rodar: npm run test:unit
 const test = require('node:test');
 const assert = require('node:assert');
 const { gerarUsuario, PAISES } = require('../cypress/support/geradores');
@@ -11,7 +10,7 @@ test('Conta gerada segue as regras do ambiente (prefixo QA_ e e-mail de exemplo)
 });
 
 test('Contas geradas são únicas', () => {
-  const emails = Array.from({ length: 200 }, () => gerarUsuario().email);
+  const emails = Array.from({ length: 999 }, () => gerarUsuario().email);
   assert.equal(new Set(emails).size, emails.length);
 });
 

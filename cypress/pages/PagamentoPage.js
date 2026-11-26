@@ -1,7 +1,6 @@
 const BasePage = require('./BasePage');
 
 class PagamentoPage extends BasePage {
-  /** Dados de cartão fictícios (número de teste público, sem valor real). */
   pagar(cartao) {
     cy.get('[data-qa="name-on-card"]').type(cartao.nome);
     cy.get('[data-qa="card-number"]').type(cartao.numero, { log: false });

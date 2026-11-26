@@ -1,7 +1,3 @@
-/**
- * Smoke da API: verifica rapidamente se catálogo e conta respondem.
- * Nenhum valor esperado é fixo: tudo vem da própria API ou dos geradores.
- */
 const { gerarUsuario } = require('../../support/geradores');
 
 describe('Smoke | API', () => {
@@ -29,6 +25,5 @@ describe('Smoke | API', () => {
       .then((resposta) => {
         cy.corpoJson(resposta).its('responseCode').should('eq', 200);
       });
-    // A exclusão é feita pela limpeza automática (afterEach).
   });
 });

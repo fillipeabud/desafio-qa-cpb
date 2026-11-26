@@ -1,0 +1,72 @@
+name: Testes
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run test:unit
+      - uses: cypress-io/github-action@v6
+        with:
+          install: false
+          command: npm run test:smoke
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: smoke-screenshots
+          path: cypress/screenshots
+
+  regressao:
+    needs: smoke
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - uses: cypress-io/github-action@v6
+        with:
+          install: false
+          command: npm run test:regressao -- --env PULAR_FALHAS_ESPERADAS=true
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: regressao-screenshots
+          path: cypress/screenshots
+
+  noturna:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - uses: cypress-io/github-action@v6
+        with:
+          install: false
+          command: npm test
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: noturna-screenshots
+          path: cypress/screenshots

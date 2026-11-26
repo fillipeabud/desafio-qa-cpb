@@ -18,16 +18,12 @@ class ProdutoDetalhePage extends BasePage {
     return this;
   }
 
-  /**
-   * Adiciona ao carrinho e espera a resposta do servidor (sem espera fixa).
-   * Se o ambiente responder 503, o pedido não foi processado e o clique é repetido.
-   */
   adicionarAoCarrinho(tentativa = 1) {
     cy.intercept('GET', '/add_to_cart/**').as('adicionarAoCarrinho');
     cy.get('button.cart').click();
     cy.wait('@adicionarAoCarrinho').then(({ response }) => {
       if (response.statusCode === 503 && tentativa < 3) {
-        cy.log(`⚠️ 503 do ambiente ao adicionar ao carrinho – nova tentativa ${tentativa + 1}/3`);
+        cy.log(`503 do ambiente ao adicionar ao carrinho – nova tentativa ${tentativa + 1}/3`);
         this.adicionarAoCarrinho(tentativa + 1);
         return;
       }

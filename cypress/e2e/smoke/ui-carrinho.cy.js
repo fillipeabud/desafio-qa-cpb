@@ -1,7 +1,3 @@
-/**
- * Smoke da tela: um produto sorteado da API entra no carrinho de visitante
- * com o nome e o preço que a API informa.
- */
 const ProdutoDetalhePage = require('../../pages/ProdutoDetalhePage');
 const CarrinhoPage = require('../../pages/CarrinhoPage');
 

@@ -1,13 +1,8 @@
-/**
- * Frente 1 – Carrinho de visitante (sem login): quantidade, total e remoção.
- * Técnicas: partição de equivalência e valor limite (quantidade), transição de estado (vazio → com itens → vazio).
- */
 const ProdutoDetalhePage = require('../../pages/ProdutoDetalhePage');
 const CarrinhoPage = require('../../pages/CarrinhoPage');
 const { itFalhaEsperada } = require('../../support/falhaEsperada');
 
 describe('Regressão | Carrinho de visitante', () => {
-  // Data-driven: quantidades válidas (limite inferior, valor comum e valor alto).
   [1, 2, 10].forEach((quantidade) => {
     it(`quantidade ${quantidade}: total da linha = preço × quantidade`, () => {
       cy.apiSortearProdutos(1).then(([produto]) => {
@@ -53,7 +48,6 @@ describe('Regressão | Carrinho de visitante', () => {
       CarrinhoPage.remover(produtoB.id);
       CarrinhoPage.mensagemCarrinhoVazio();
 
-      // A remoção precisa persistir no servidor, não só na tela.
       cy.reload();
       CarrinhoPage.mensagemCarrinhoVazio();
     });
@@ -68,7 +62,6 @@ describe('Regressão | Carrinho de visitante', () => {
     });
   });
 
-  // Data-driven: quantidades inválidas (abaixo do limite mínimo).
   [0, -3].forEach((quantidade) => {
     itFalhaEsperada('OBS-01', `quantidade ${quantidade} não deve entrar no carrinho`, () => {
       cy.apiSortearProdutos(1).then(([produto]) => {

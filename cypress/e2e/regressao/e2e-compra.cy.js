@@ -1,7 +1,3 @@
-/**
- * Frente 4 – Compra de ponta a ponta:
- * cria a conta pela API, entra pela tela, compra e confere o resultado.
- */
 const { faker } = require('@faker-js/faker');
 const { gerarUsuario } = require('../../support/geradores');
 const LoginPage = require('../../pages/LoginPage');
@@ -11,7 +7,6 @@ const CheckoutPage = require('../../pages/CheckoutPage');
 const PagamentoPage = require('../../pages/PagamentoPage');
 const { itFalhaEsperada } = require('../../support/falhaEsperada');
 
-// Cartão fictício: número de teste público, sem valor real.
 const cartaoFicticio = (usuario) => ({
   nome: `${usuario.firstname} ${usuario.lastname}`,
   numero: '4111111111111111',
@@ -50,7 +45,6 @@ describe('Regressão | Compra de ponta a ponta', () => {
         CarrinhoPage.itens().should('have.length', 2);
         CarrinhoPage.prosseguirParaCheckout();
 
-        // O endereço exibido é o cadastrado pela API.
         CheckoutPage.enderecoDeEntrega()
           .should('contain', usuario.firstname)
           .and('contain', usuario.lastname)
@@ -66,7 +60,6 @@ describe('Regressão | Compra de ponta a ponta', () => {
         PagamentoPage.pagar(cartaoFicticio(usuario));
         PagamentoPage.pedidoConfirmado().and('contain', 'Order Placed!');
 
-        // Depois da compra, o carrinho do cliente deve estar vazio.
         CarrinhoPage.visitar();
         CarrinhoPage.mensagemCarrinhoVazio();
       });
@@ -80,7 +73,6 @@ describe('Regressão | Compra de ponta a ponta', () => {
         ProdutoDetalhePage.visitar(produtoNegativo.id).definirQuantidade(-2).adicionarAoCarrinho();
 
         CarrinhoPage.visitar().prosseguirParaCheckout();
-        // O total nunca pode ser menor que o preço do único item válido.
         CheckoutPage.totalDoPedido().should('be.gte', Cypress.precoParaNumero(produtoValido.price));
       });
     });

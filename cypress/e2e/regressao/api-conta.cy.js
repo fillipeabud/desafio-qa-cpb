@@ -1,8 +1,3 @@
-/**
- * Frente 3 – API de conta: ciclo de vida e tratamento de dado pessoal.
- * Técnicas: transição de estado (inexistente → criada → atualizada → apagada)
- * e partição de equivalência nas validações de cadastro.
- */
 const { gerarUsuario, PAISES } = require('../../support/geradores');
 const { itFalhaEsperada } = require('../../support/falhaEsperada');
 
@@ -44,7 +39,6 @@ describe('Regressão | API – conta', () => {
       expect(corpoDe(r)).to.deep.eq({ responseCode: 200, message: 'Account deleted!' });
     });
 
-    // Depois de apagada, a conta não pode mais ser consultada nem usada para entrar.
     cy.apiRequest('GET', 'getUserDetailByEmail', null, { email: usuario.email })
       .then((r) => expect(corpoDe(r).responseCode).to.eq(404));
     cy.apiRequest('POST', 'verifyLogin', { email: usuario.email, password: usuario.password })
@@ -74,7 +68,6 @@ describe('Regressão | API – conta', () => {
       .then((r) => expect(corpoDe(r).user.city).to.eq(usuario.city));
   });
 
-  // Data-driven: todos os países oferecidos no cadastro são aceitos e persistidos.
   PAISES.forEach((pais) => {
     it(`aceita e persiste o país "${pais}"`, () => {
       const usuario = gerarUsuario({ country: pais });
@@ -103,7 +96,6 @@ describe('Regressão | API – conta', () => {
     });
   });
 
-  // Data-driven (tabela de decisão): entradas que um cadastro deveria recusar.
   const entradasInvalidas = [
     { caso: 'e-mail sem @', campos: (u) => ({ email: u.email.replace('@', '_') }) },
     { caso: 'senha vazia', campos: () => ({ password: '' }) },

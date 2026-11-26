@@ -1,7 +1,3 @@
-/**
- * Frentes 2 e 3 – Contrato da API: status HTTP × código no corpo, estrutura e métodos indevidos.
- * Técnica: tabela de decisão (endpoint × método → resposta esperada).
- */
 const { itFalhaEsperada } = require('../../support/falhaEsperada');
 
 const MSG_METODO = 'This request method is not supported.';
@@ -58,7 +54,6 @@ describe('Regressão | API – contrato', () => {
     });
   });
 
-  // Data-driven: métodos que a API não deve aceitar.
   const metodosIndevidos = [
     { metodo: 'POST', caminho: 'productsList' },
     { metodo: 'PUT', caminho: 'productsList' },

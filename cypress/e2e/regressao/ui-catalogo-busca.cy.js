@@ -1,8 +1,3 @@
-/**
- * Frente 2 – Catálogo e busca: a tela e a API devem contar a mesma história.
- * Técnica: partição de equivalência nos termos de busca (comum, maiúsculas, com espaços,
- * com hífen, nome de marca, sem resultado, vazio).
- */
 const ProdutosPage = require('../../pages/ProdutosPage');
 
 const ordenarPorId = (lista) => Cypress._.sortBy(lista, 'id');
@@ -42,7 +37,6 @@ describe('Regressão | Catálogo e busca – tela × API', () => {
     });
   });
 
-  // Data-driven: o resultado esperado vem da API de busca, nunca fixo no teste.
   const termos = [
     { caso: 'termo comum', termo: 'top' },
     { caso: 'maiúsculas', termo: 'TOP' },

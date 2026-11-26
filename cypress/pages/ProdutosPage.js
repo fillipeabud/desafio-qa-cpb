@@ -16,7 +16,6 @@ class ProdutosPage extends BasePage {
     return cy.get('.features_items h2.title');
   }
 
-  /** Produtos exibidos na lista: [{ id, nome, preco }] */
   produtosExibidos() {
     return cy.get('.features_items').then(($lista) => {
       return $lista.find('.productinfo').toArray().map((card) => ({
@@ -27,7 +26,6 @@ class ProdutosPage extends BasePage {
     });
   }
 
-  /** Quantidade por marca exibida na barra lateral: { Polo: 6, ... } */
   contagemPorMarca() {
     return cy.get('.brands-name li a').then(($links) => {
       const contagem = {};
